@@ -28,8 +28,6 @@ const loginData = {
 
         expectedEmailError: 'Email is required',
         expectedPasswordError: 'Password is required'
-
-
     },
 
     emptyEmail: {
@@ -37,7 +35,6 @@ const loginData = {
         password: 'idhndG123!',
 
         expectedEmailError: 'Email is required'
-
     },
 
     emptyPassword: {
@@ -45,7 +42,6 @@ const loginData = {
         password: '',
 
         expectedPasswordError: 'Password is required'
-
     },
 
     invalidUser: {

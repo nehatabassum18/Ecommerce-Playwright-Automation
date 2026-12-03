@@ -137,14 +137,25 @@ class LoginPage {
     // verify Navigating to Google Account
 
     async verifyNavigationToGoogleAccount() {
-        await this.signInGoogleButton.click();
-        await expect(this.page).toHaveURL('https://accounts.google.com/v3/signin/accountchooser');
+
+        const [googlePage] = await Promise.all([
+            this.page.waitForEvent('popup'),
+            this.signInGoogleButton.click()
+        ]);
+
+        await expect(googlePage).toHaveURL(
+            /https:\/\/accounts\.google\.com\/v3\/signin\/identifier/
+        );
+
+        await expect(
+            googlePage.getByRole('textbox', { name: 'Email or phone' })
+        ).toBeVisible();
 
     }
 
-    // verify Alternative Login Sep
+    // verify Alternative Login Seperation
 
-    async verifyAlternativeLoginSep() {
+    async verifyAlternativeLoginSeperation() {
         await expect(this.alternativeLoginSep).toBeVisible();
         await expect(this.alternativeLoginSep).toHaveText('or use');
 
@@ -155,7 +166,7 @@ class LoginPage {
 
     // Verify EmailField is Visible and Attributes
 
-    async verifyEmailFieldIsVisible() {
+    async verifyEmailFieldIsVisibleAndAttributes() {
         await expect(this.emailInput).toBeVisible();
         await expect(this.emailInput).toHaveAttribute('placeholder', 'Your email');
         await expect(this.emailInput).toHaveAttribute('type', 'email');
@@ -193,11 +204,33 @@ class LoginPage {
 
     // Verify PasswordField is Visible and Attributes
 
-    async verifyPasswordFieldIsVisible() {
+    async verifyPasswordFieldIsVisibleAndAttributes() {
         await expect(this.passwordInput).toBeVisible();
         await expect(this.passwordInput).toHaveAttribute('placeholder', 'Your password');
         await expect(this.passwordInput).toHaveAttribute('type', 'password');
 
+    }
+
+    // Enter Password in the Input Field
+
+    async enterPassword(password) {
+        await this.passwordInput.fill(password);
+    }
+
+
+    // Verify PasswordToggle Button
+    // ------------------------------
+
+    // Verify PasswordToggle Button is Visible
+
+    async verifyPasswordToggleButtonIsVisible() {
+        await expect(this.passwordToggleButton).toBeVisible();
+    }
+
+    // Click PasswordToggle Button
+
+    async clickPasswordToggleButton() {
+        await this.passwordToggleButton.click();
     }
 
     // Verify Password Input Text is Visible
@@ -212,11 +245,6 @@ class LoginPage {
         await expect(this.passwordInput).toHaveAttribute('type', 'password');
     }
 
-    //Enter Password in the Input Field
-
-    async enterPassword(password) {
-        await this.passwordInput.fill(password);
-    }
 
     // Verify PasswordErrorMessage is Visible 
 
@@ -242,7 +270,7 @@ class LoginPage {
 
     // Verify LoginButton is Visible and Attributes
 
-    async verifySendButtonIsVisible() {
+    async verifyLoginButtonIsVisibleAndAttributes() {
         await expect(this.loginButton).toBeVisible();
         await expect(this.loginButton).toHaveAttribute('type', 'submit');
         await expect(this.loginButton).toHaveAttribute('aria-label', 'Login');
@@ -277,32 +305,33 @@ class LoginPage {
         await expect(this.page).toHaveURL(/\/auth\/register/);
     }
 
-     //---- Password Link Validation---
-    // --------------------------------
+    //---- Forgot Password Link Validation---
+    // --------------------------------------
 
-    // Verify Password Link is visible and Attributes
+    // Verify Forgot Password Link is visible and Attributes
 
-    async verifyPasswordLinkIsVisible() {
-        await expect(this.passwordLink).toBeVisible();
-        await expect(this.passwordLink).toHaveAttribute('aria-label', 'Forgot your Password?');
+    async verifyForgotPasswordLinkIsVisible() {
+        await expect(this.forgotPasswordLink).toBeVisible();
+        await expect(this.forgotPasswordLink).toHaveAttribute('aria-label', 'Forgot your Password?');
 
     }
 
-    // Click Password Link
+    // Click Forgot Password Link
 
-    async clickPasswordLink() {
-        await this.passwordLink.click();
+    async clickForgotPasswordLink() {
+        await this.forgotPasswordLink.click();
     }
 
-    // Verify password Link Navigation 
+    // Verify forgot Password Link Navigation 
 
-    async verifypasswordPageNavigation() {
+    async verifyForgotPasswordPageNavigation() {
         await expect(this.page).toHaveURL(/\/auth\/forgot-password/);
+        
     }
 
     // Fill Login Form and Submit
 
-    async fillLoginFormAndSubmit(email,password) {
+    async fillLoginFormAndSubmit(email, password) {
 
         await this.enterEmail(email);
         await this.enterPassword(password);
