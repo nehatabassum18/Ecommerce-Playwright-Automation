@@ -237,15 +237,22 @@ class LoginPage {
         await this.passwordToggleButton.click();
     }
 
+    
+
+    // Verify Password Input is Hidden by default
+
+    async verifyPasswordIsHidden() {
+        await expect(this.passwordInput).toHaveAttribute('type', 'password');
+    }
+
     // Verify Password Input Text is Visible
 
     async verifyPasswordIsVisible() {
         await expect(this.passwordInput).toHaveAttribute('type', 'text');
     }
 
-    // Verify Password Input is Hidden
-
-    async verifyPasswordIsHidden() {
+    // Verify Password is Hidden Again
+    async verifyPasswordIsHiddenAgain() {
         await expect(this.passwordInput).toHaveAttribute('type', 'password');
     }
 

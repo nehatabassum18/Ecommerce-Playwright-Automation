@@ -295,7 +295,7 @@ test.describe('Login Page Tests', () => {
 
         await loginPage.clickLoginButton();
 
-         // Verify error message appears
+        // Verify error message appears
         await loginPage.verifyEmailFieldErrorMessage(loginData.emptyEmail.expectedEmailError);
 
         // Enter valid Email
@@ -311,7 +311,7 @@ test.describe('Login Page Tests', () => {
     test('Verify Empty Password Field Error Message Disappears After Entering Valid Data', async ({ loginPage }) => {
 
         // Submit form with empty Password
-        await loginPage.clearPasswordField();   
+        await loginPage.clearPasswordField();
 
         await loginPage.clickLoginButton();
 
@@ -346,12 +346,57 @@ test.describe('Login Page Tests', () => {
 
     });
 
-   
+    
 
+    // --------------------------------------------------
+    // Password Toggle Functionality Validation
+    // ----------------------------------------------------
 
+    // 1. Verify Password is Hidden by Default
 
+    test('Verify Password is Hidden by Default', async ({ loginPage }) => {
 
+        await loginPage.verifyPasswordIsHidden();
 
+    });
+
+    // 2. Verify Password Toggle Functionality
+
+    test('Verify Password Toggle Button Functionality', async ({ loginPage }) => {
+
+        await loginPage.enterPassword(loginData.validUser.password);
+
+        // Verify password is hidden initially
+        await loginPage.verifyPasswordIsHidden();
+
+        // Click eye button
+        await loginPage.clickPasswordToggleButton();
+
+        // Verify password is visible
+        await loginPage.verifyPasswordIsVisible();
+
+        // Click eye button again
+        await loginPage.clickPasswordToggleButton();
+
+        // Verify password is hidden again
+        await loginPage.verifyPasswordIsHiddenAgain();
+
+    });
+
+    // --------------------------------------------------
+    // Successful Login Validation
+    // ----------------------------------------------------
+
+    test('Verify Successful Login', async ({ loginPage }) => {
+
+        await loginPage.fillLoginFormAndSubmit(
+            loginData.validUser.email,
+            loginData.validUser.password
+        );  
+
+        await loginPage.verifyLoginPageNavigation();
+
+    });
 
 
 });
