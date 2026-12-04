@@ -61,6 +61,9 @@ class LoginPage {
         // Password Error Message
         this.passwordErrorMessage = page.getByTestId('password-error');
 
+        // Login Error Message
+        this.loginErrorMessage = page.getByTestId('login-error');
+
 
         // -----------------------------
         //-------Links locator---------
@@ -182,9 +185,9 @@ class LoginPage {
 
     // Verify EmailErrorMessage is Visible and Text
 
-    async verifyEmailErrorMessage() {
+    async verifyEmailFieldErrorMessage(expectedMessage) {
         await expect(this.emailErrorMessage).toBeVisible();
-
+        await expect(this.emailErrorMessage).toHaveText(expectedMessage);
     }
 
     // Verify EmailErrorMessage disappears
@@ -192,6 +195,7 @@ class LoginPage {
     async verifyEmailErrorIsHidden() {
         await expect(this.emailErrorMessage).toBeHidden();
     }
+
 
     // Clear Email field
 
@@ -248,9 +252,9 @@ class LoginPage {
 
     // Verify PasswordErrorMessage is Visible 
 
-    async verifyPasswordErrorMessage() {
+    async verifyPasswordErrorMessage(expectedMessage) {
         await expect(this.passwordErrorMessage).toBeVisible();
-
+        await expect(this.passwordErrorMessage).toHaveText(expectedMessage);
     }
 
     // Verify passwordErrorMessage disappears
@@ -263,6 +267,19 @@ class LoginPage {
 
     async clearPasswordField() {
         await this.passwordInput.clear();
+    }
+
+    // Verify LoginErrorMessage 
+
+    async verifyLoginErrorMessage(expectedMessage) {
+        await expect(this.loginErrorMessage).toBeVisible();
+        await expect(this.loginErrorMessage).toHaveText(expectedMessage);
+    }
+
+    // Verify loginErrorMessage disappears
+
+    async verifyLoginErrorIsHidden() {
+        await expect(this.loginErrorMessage).toBeHidden();
     }
 
     // ---Login Button Validation---
@@ -280,6 +297,12 @@ class LoginPage {
 
     async clickLoginButton() {
         await this.loginButton.click();
+    }
+
+    // Verify Login Page Navigation
+
+    async verifyLoginPageNavigation() {
+        await expect(this.page).toHaveURL(/\/account/);
     }
 
     //---- Register Link Validation---
@@ -326,7 +349,7 @@ class LoginPage {
 
     async verifyForgotPasswordPageNavigation() {
         await expect(this.page).toHaveURL(/\/auth\/forgot-password/);
-        
+
     }
 
     // Fill Login Form and Submit

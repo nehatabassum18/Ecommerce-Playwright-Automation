@@ -183,14 +183,170 @@ test.describe('Login Page Tests', () => {
 
     });
 
+    // ---------------------------
+    //  Error Message Required Validation 
+    //  ------------------------------
+
+    // 1. Empty Email Field Error Message Validation
+
+    test('Verify Email Field Error Message Validation', async ({ loginPage }) => {
+
+        await loginPage.fillLoginFormAndSubmit(
+
+            loginData.emptyEmail.email,
+            loginData.emptyEmail.password
+        );
+
+        await loginPage.verifyEmailFieldErrorMessage(
+            loginData.emptyEmail.expectedEmailError
+        );
+
+    });
+
+    // 2.Invalid Email Field Error Message Validation
+
+    test('Verify Invalid Email Field Error Message Validation', async ({ loginPage }) => {
+
+        await loginPage.fillLoginFormAndSubmit(
+
+            loginData.invalidEmail.email,
+            loginData.invalidEmail.password
+        );
+
+        await loginPage.verifyEmailFieldErrorMessage(
+            loginData.invalidEmail.expectedErrorMessage
+        );
+
+    });
+
+    // 3. EmptyPassword Field Error Message Validation
+
+    test('Verify Password Field Error Message Validation', async ({ loginPage }) => {
+
+        await loginPage.fillLoginFormAndSubmit(
+            loginData.emptyPassword.email,
+            loginData.emptyPassword.password
+        );
+        await loginPage.verifyPasswordErrorMessage(
+            loginData.emptyPassword.expectedPasswordError
+        );
+
+    });
+
+    // 4.Invalid Password Field Error Message Validation
+
+    test('Verify Invalid Password Field Error Message Validation', async ({ loginPage }) => {
+
+        await loginPage.fillLoginFormAndSubmit(
+            loginData.invalidPassword.email,
+            loginData.invalidPassword.password
+        );
+        await loginPage.verifyLoginErrorMessage(
+            loginData.invalidPassword.expectedErrorMessage
+        );
+
+    });
+
+    // 5. Empty Form Error Message Validation
+
+    test('Verify Empty Form Error Message Validation', async ({ loginPage }) => {
+
+        await loginPage.fillLoginFormAndSubmit(
+            loginData.emptyForm.email,
+            loginData.emptyForm.password
+        );
+
+        await loginPage.verifyEmailFieldErrorMessage(
+            loginData.emptyForm.expectedEmailError
+        );
+
+        await loginPage.verifyPasswordErrorMessage(
+            loginData.emptyForm.expectedPasswordError
+        );
 
 
-    
+    });
+
+    // 6. Invalid User Error Message Validation
+
+    test('Verify Invalid User Error Message Validation', async ({ loginPage }) => {
+
+        await loginPage.fillLoginFormAndSubmit(
+            loginData.invalidUser.email,
+            loginData.invalidUser.password
+        );
+        await loginPage.verifyLoginErrorMessage(
+            loginData.invalidUser.expectedErrorMessage
+        );
+
+    });
+
+    // --------------------------------------------------
+    // Error Message Disappears After Entering Valid Data
+    // ----------------------------------------------------
+
+    // 1.Verify EmptyEmail Field Error Message Disappears After Entering Valid Data
+
+    test('Verify Empty Email Field Error Message Disappears After Entering Valid Data', async ({ loginPage }) => {
 
 
+        // Submit form with empty First Name
+        await loginPage.clearEmailField();
 
+        await loginPage.clickLoginButton();
 
+         // Verify error message appears
+        await loginPage.verifyEmailFieldErrorMessage(loginData.emptyEmail.expectedEmailError);
 
+        // Enter valid Email
+        await loginPage.enterEmail('john.doe@example.com');
+
+        // Verify error message disappears
+        await loginPage.verifyEmailErrorIsHidden();
+
+    });
+
+    // 2.Verify Empty Password Field Error Message Disappears After Entering Valid Data
+
+    test('Verify Empty Password Field Error Message Disappears After Entering Valid Data', async ({ loginPage }) => {
+
+        // Submit form with empty Password
+        await loginPage.clearPasswordField();   
+
+        await loginPage.clickLoginButton();
+
+        // Verify error message appears
+        await loginPage.verifyPasswordErrorMessage(loginData.emptyPassword.expectedPasswordError);
+
+        // Enter valid Password
+        await loginPage.enterPassword('idhndG123!');
+
+        // Verify error message disappears
+        await loginPage.verifyPasswordErrorIsHidden();
+
+    });
+
+    // 3.Verify Invalid Email Field Error Message Disappears After Entering Valid Data
+
+    test('Verify Invalid Email Field Error Message Disappears After Entering Valid Data', async ({ loginPage }) => {
+
+        // Submit form with invalid Email
+        await loginPage.enterEmail('invalid-email');
+        await loginPage.enterPassword('idhndG123!');
+        await loginPage.clickLoginButton();
+
+        // Verify error message appears
+        await loginPage.verifyEmailFieldErrorMessage(loginData.invalidEmail.expectedErrorMessage);
+
+        // Enter valid Email
+        await loginPage.enterEmail('john.doe@example.com');
+
+        // Verify error message disappears
+        await loginPage.verifyEmailErrorIsHidden();
+
+    });
+
+   
 
 
 

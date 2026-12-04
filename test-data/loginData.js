@@ -10,7 +10,7 @@ const loginData = {
         email: 'abcdgmail.com',
         password: 'idhndG123!',
 
-        expectedErrorMessage: 'Invalid email or password'
+        expectedErrorMessage: 'Email format is invalid'
 
     },
 
