@@ -159,3 +159,7 @@ vite.config.ts.timestamp-*
 # Allure Reports
 allure-results/
 allure-report/
+
+# Playwright Reports
+playwright-report/
+test-results/
