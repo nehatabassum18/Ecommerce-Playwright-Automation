@@ -13,40 +13,40 @@ module.exports = defineConfig({
     fullyParallel: true,
 
     reporter: [
-        ['html'],
-        ['list']
+        ['html', { open: 'never' }],
+        ['list'],
+        ['allure-playwright']
     ],
-
     use: {
 
-        baseURL: 'https://practicesoftwaretesting.com/',
+            baseURL: 'https://practicesoftwaretesting.com/',
 
-        headed: true,
+            headed: true,
 
-        screenshot: {
-            mode: 'only-on-failure',
-            fullPage: true
+            screenshot: {
+                mode: 'only-on-failure',
+                fullPage: true
+            },
+
+
+            video: 'retain-on-failure',
+
+            trace: 'on-first-retry',
+
+            actionTimeout: 30000,
+
+            navigationTimeout: 30000,
+
+            testIdAttribute: 'data-test'
         },
 
+        projects: [
+            {
+                name: 'chromium',
 
-        video: 'retain-on-failure',
-
-        trace: 'on-first-retry',
-
-        actionTimeout: 30000,
-
-        navigationTimeout: 30000,
-
-        testIdAttribute: 'data-test'
-    },
-
-    projects: [
-        {
-            name: 'chromium',
-
-            use: {
-                ...devices['Desktop Chrome']
+                use: {
+                    ...devices['Desktop Chrome']
+                }
             }
-        }
-    ]
+        ]
 });
