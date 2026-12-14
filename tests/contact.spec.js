@@ -30,9 +30,9 @@ test.describe('Contact Page Tests', () => {
 
     });
 
-    // -------------------------
+    // --------------------------------
     // -----Contact Form Validation----
-    // -------------------------
+    // --------------------------------
 
     // ----Verify Contact Form is Visible---
 
